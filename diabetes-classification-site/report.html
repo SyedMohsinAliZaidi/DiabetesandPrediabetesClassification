@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      Complete Research Report | Diabetes & Prediabetes Classification
+    </title>
+
+    <style>
+      :root {
+        --bg: #08111f;
+        --panel: #101d30;
+        --panel2: #14243a;
+        --line: #263951;
+        --text: #edf4ff;
+        --muted: #a8b8ce;
+        --teal: #42d6c5;
+        --blue: #72a7ff;
+        --violet: #b8a1ff;
+        --gold: #f3c878;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: Georgia, serif;
+        font-size: 16px;
+        line-height: 1.8;
+        color: var(--text);
+        background:
+          radial-gradient(ellipse at 75% -15%, #183452 0, transparent 42%),
+          var(--bg);
+        max-width: 1050px;
+        margin: 0 auto;
+        padding: 45px 28px;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: Arial, sans-serif;
+        line-height: 1.3;
+        color: var(--text);
+      }
+
+      h1 {
+        font-size: 38px;
+        letter-spacing: -1px;
+        border-bottom: 2px solid var(--teal);
+        padding-bottom: 20px;
+      }
+
+      h2 {
+        font-size: 26px;
+        margin-top: 48px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--line);
+        color: var(--teal);
+      }
+
+      h3 {
+        font-size: 20px;
+        margin-top: 30px;
+        color: var(--blue);
+      }
+
+      p {
+        color: #d3deed;
+      }
+
+      strong,
+      b {
+        color: var(--text);
+      }
+
+      a {
+        color: var(--teal);
+        text-decoration: none;
+      }
+
+      a:hover {
+        color: var(--blue);
+        text-decoration: underline;
+      }
+
+      blockquote {
+        border-left: 4px solid var(--teal);
+        padding: 14px 20px;
+        background: var(--panel);
+        border-radius: 0 10px 10px 0;
+        color: var(--muted);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 24px 0;
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+        background: var(--panel);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      th {
+        background: var(--panel2);
+        color: var(--teal);
+        font-weight: bold;
+        text-align: left;
+      }
+
+      td,
+      th {
+        border: 1px solid var(--line);
+        padding: 12px;
+      }
+
+      td {
+        color: #d3deed;
+      }
+
+      tr:nth-child(even) {
+        background: #122239;
+      }
+
+      code {
+        color: var(--teal);
+        background: #14243a;
+        padding: 3px 6px;
+        border-radius: 4px;
+      }
+
+      pre {
+        background: #0b1727;
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 18px;
+        overflow-x: auto;
+      }
+
+      hr {
+        border: 0;
+        border-top: 1px solid var(--line);
+        margin: 35px 0;
+      }
+
+      .noprint {
+        margin-bottom: 35px;
+        padding: 14px 18px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+
+      @media (max-width: 700px) {
+        body {
+          padding: 25px 16px;
+        }
+
+        h1 {
+          font-size: 29px;
+        }
+
+        table {
+          display: block;
+          overflow-x: auto;
+        }
+      }
+
+      @media print {
+        body {
+          background: white;
+          color: #172334;
+          max-width: 100%;
+          padding: 0;
+          font-size: 11pt;
+        }
+
+        h1,
+        h2,
+        h3,
+        p,
+        td,
+        th {
+          color: #172334;
+        }
+
+        h2 {
+          border-bottom: 1px solid #ccc;
+        }
+
+        th {
+          background: #e8f2f4;
+        }
+
+        td,
+        th {
+          border: 1px solid #ccc;
+        }
+
+        .noprint {
+          display: none;
+        }
+
+        a {
+          color: #087d79;
+        }
+
+        table,
+        blockquote {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <p class="noprint">
+      <a href="index.html">← Back to project website</a> · Use your browser's
+      Print command to save this report as PDF.
+    </p>
+    <h1>Diabetes and Prediabetes Classification Using NHANES 2021–2023 Data</h1>
+    <p>
+      <b>Statistical Learning and Data Analysis </b><br />Syed Mohsin Ali Zaidi
+      · Matricola D03000317<br />Università degli Studi di Napoli Federico II
+    </p>
+    <h2>Abstract</h2>
+    <p>
+      This project looks at sorting adults into groups like normal prediabetes
+      and diabetes. The data is from the NHANES survey covering August 2021 to
+      August 2023. I combined five datasets by matching on SEQN and the final
+      sample came out to 5996 adults. It includes eight predictors. Age gender
+      race and ethnicity family income to poverty ratio BMI waist circumference
+      mean blood pressure and mean diastolic blood pressure. I think some of
+      these overlap in what they show but it seems okay for the model. The
+      sample size feels decent though I am not totally sure how the matching
+      affected everything. Some people might see the groups differently.
+    </p>
+    <p>
+      The workflow started with data acquisition and preparation along with some
+      exploratory analysis before preprocessing. PCA came next followed by K
+      means clustering and then the supervised classification part. They looked
+      at five different classifier types in the beginning. Logistic regression
+      and SVM were the ones that got tuned after that. It seems original
+      logistic regression had the highest accuracy at 0.5958. The tuned version
+      ended up with the best macro F1 score and macro recall though. That change
+      boosted diabetes recall quite a bit but overall accuracy went down some.
+      The first five PCA components covered 86.74 percent of the variance. K
+      means with two clusters gave different class mixes yet the separation was
+      weak. These results are just exploratory. They are not meant as any kind
+      of clinical tool. I think the diabetes part improved because of the tuning
+      but it is hard to say how much that matters without more checks. Some
+      parts of the clustering felt a bit unclear after looking at it.
+    </p>
+    <p>
+      <b>Keywords:</b> Diabetes; Prediabetes; NHANES; statistical learning;
+      multiclass classification; Logistic Regression; Random Forest; SVM; PCA;
+      K-Means.
+    </p>
+    <h2>1. Introduction</h2>
+    <h3>1.1 Background and motivation</h3>
+    <p>
+      Diabetes and prediabetes are important public health conditions
+      characterized by altered glucose regulation and long-term health risks.
+      Demographic characteristics, body composition and cardiovascular
+      measurements could provide information related to glycemic status.
+      Statistical learning is a way to check if combinations of such indicators
+      can distinguish between categories in an observed dataset.
+    </p>
+    <h3>1.2 Research objectives</h3>
+    <p>
+      The main objective is to develop and evaluate multiclass classification
+      models for diabetes-related status among adults using NHANES data. The
+      analysis asks: (1) how do the selected variables vary across the target
+      categories? (2) does unsupervised analysis reveal structure in the
+      predictors? (3) how well do classification algorithms distinguish the
+      three categories? and (4) which predictors contribute most to model
+      predictions?
+    </p>
+    <h3>1.3 Scope</h3>
+    <p>
+      The study includes adults aged 18 years or older with valid HbA1c and
+      sufficient information to construct the target. It is an academic
+      statistical-learning exercise, not a clinical diagnostic system or causal
+      study.
+    </p>
+    <h2>2. Data source and acquisition</h2>
+    <p>
+      Data were obtained from the CDC National Center for Health Statistics
+      NHANES August 2021–August 2023 cycle. NHANES contains demographic,
+      questionnaire, laboratory and examination components. Five XPT files were
+      selected and integrated using the common participant identifier SEQN.
+    </p>
+    <table>
+      <tr>
+        <th>Component</th>
+        <th>File</th>
+        <th>Relevant variables</th>
+      </tr>
+      <tr>
+        <td>Demographics</td>
+        <td>DEMO_L.xpt</td>
+        <td>SEQN, RIDAGEYR, RIAGENDR, RIDRETH3, INDFMPIR</td>
+      </tr>
+      <tr>
+        <td>Diabetes questionnaire</td>
+        <td>DIQ_L.xpt</td>
+        <td>SEQN, DIQ010, DIQ160, DIQ050, DIQ070</td>
+      </tr>
+      <tr>
+        <td>Glycohemoglobin</td>
+        <td>GHB_L.xpt</td>
+        <td>SEQN, LBXGH, WTPH2YR</td>
+      </tr>
+      <tr>
+        <td>Body measurements</td>
+        <td>BMX_L.xpt</td>
+        <td>SEQN, BMXBMI, BMXWAIST</td>
+      </tr>
+      <tr>
+        <td>Blood pressure</td>
+        <td>BPXO_L.xpt</td>
+        <td>SEQN, BPXOSY1–3, BPXODI1–3</td>
+      </tr>
+    </table>
+    <p>
+      The merged dataset contained 11,933 records and 69 variables. The
+      participant identifier was checked for uniqueness. The data acquisition
+      notebook inspected variable names, data types, missingness, data
+      dictionaries and participant overlap. Fasting glucose was excluded because
+      it is collected through a restricted fasting subsample.
+    </p>
+    <h2>3. Study population and target construction</h2>
+    <p>
+      Restricting to adults aged 18 or older produced 8,153 participants. Of
+      these, 6,002 had valid HbA1c. Six did not meet any target rule and were
+      excluded, leaving 5,996 classified adults.
+    </p>
+    <table>
+      <tr>
+        <th>Stage</th>
+        <th>Participants</th>
+      </tr>
+      <tr>
+        <td>Merged records</td>
+        <td>11,933</td>
+      </tr>
+      <tr>
+        <td>Adults aged 18+</td>
+        <td>8,153</td>
+      </tr>
+      <tr>
+        <td>Adults with valid HbA1c</td>
+        <td>6,002</td>
+      </tr>
+      <tr>
+        <td>Final classified sample</td>
+        <td>5,996</td>
+      </tr>
+    </table>
+    <h3>3.1 Operational target definition</h3>
+    <p>
+      The target combines self-reported diabetes-related questionnaire
+      information and measured HbA1c. The implemented hierarchy is:
+    </p>
+    <ol>
+      <li><b>Diabetes:</b> DIQ010 = 1 or LBXGH ≥ 6.5%.</li>
+      <li>
+        <b>Prediabetes:</b> not already Diabetes, and (DIQ010 = 3 or DIQ160 = 1
+        or LBXGH is at least 5.7% and below 6.5%).
+      </li>
+      <li><b>Normal:</b> DIQ010 = 2 and DIQ160 = 2 and LBXGH &lt; 5.7%.</li>
+      <li>Otherwise Unclassified; six such observations were excluded.</li>
+    </ol>
+    <p>
+      This is an operational project label. It combines historical self-report
+      and current HbA1c and must not be interpreted as a confirmed clinical
+      diagnosis.
+    </p>
+    <table>
+      <tr>
+        <th>Class</th>
+        <th>n</th>
+        <th>Percentage</th>
+      </tr>
+      <tr>
+        <td>Normal</td>
+        <td>3,277</td>
+        <td>54.65%</td>
+      </tr>
+      <tr>
+        <td>Prediabetes</td>
+        <td>1,747</td>
+        <td>29.14%</td>
+      </tr>
+      <tr>
+        <td>Diabetes</td>
+        <td>972</td>
+        <td>16.21%</td>
+      </tr>
+    </table>
+    <p>
+      The distribution is moderately imbalanced, making macro-averaged metrics
+      important alongside accuracy.
+    </p>
+    <h2>4. Predictor selection and data preparation</h2>
+    <table>
+      <tr>
+        <th>Variable</th>
+        <th>Description</th>
+        <th>Type</th>
+      </tr>
+      <tr>
+        <td>RIDAGEYR</td>
+        <td>Age in years at screening</td>
+        <td>Numerical</td>
+      </tr>
+      <tr>
+        <td>RIAGENDR</td>
+        <td>Gender</td>
+        <td>Categorical</td>
+      </tr>
+      <tr>
+        <td>RIDRETH3</td>
+        <td>Race and Hispanic origin</td>
+        <td>Categorical</td>
+      </tr>
+      <tr>
+        <td>INDFMPIR</td>
+        <td>Family income-to-poverty ratio</td>
+        <td>Numerical</td>
+      </tr>
+      <tr>
+        <td>BMXBMI</td>
+        <td>Body mass index</td>
+        <td>Numerical</td>
+      </tr>
+      <tr>
+        <td>BMXWAIST</td>
+        <td>Waist circumference</td>
+        <td>Numerical</td>
+      </tr>
+      <tr>
+        <td>Mean_Systolic_BP</td>
+        <td>Mean of available systolic readings BPXOSY1–3</td>
+        <td>Numerical</td>
+      </tr>
+      <tr>
+        <td>Mean_Diastolic_BP</td>
+        <td>Mean of available diastolic readings BPXODI1–3</td>
+        <td>Numerical</td>
+      </tr>
+    </table>
+    <p>
+      LBXGH, DIQ010 and DIQ160 were excluded from predictors because they
+      contribute directly to target construction. DIQ050 and DIQ070 were
+      excluded from the primary predictor set because of conditional
+      questionnaire structure and treatment-related information. DMDEDUC2 was
+      excluded because it is not available in the same way for adults aged
+      18–19, creating structural missingness.
+    </p>
+    <h3>4.1 Missingness</h3>
+    <table>
+      <tr>
+        <th>Variable</th>
+        <th>Missing n</th>
+        <th>Missing %</th>
+      </tr>
+      <tr>
+        <td>INDFMPIR</td>
+        <td>768</td>
+        <td>12.81%</td>
+      </tr>
+      <tr>
+        <td>BMXWAIST</td>
+        <td>276</td>
+        <td>4.60%</td>
+      </tr>
+      <tr>
+        <td>Mean systolic BP</td>
+        <td>190</td>
+        <td>3.17%</td>
+      </tr>
+      <tr>
+        <td>Mean diastolic BP</td>
+        <td>190</td>
+        <td>3.17%</td>
+      </tr>
+      <tr>
+        <td>BMXBMI</td>
+        <td>86</td>
+        <td>1.43%</td>
+      </tr>
+    </table>
+    <p>
+      There were 4,916 complete predictor rows and 1,080 rows with at least one
+      missing predictor. All 5,996 were retained; imputation was performed
+      within the training pipeline. The missingness mechanism was not
+      established.
+    </p>
+    <h2>5. Exploratory data analysis</h2>
+    <h3>5.1 Numerical summaries</h3>
+    <table>
+      <tr>
+        <th>Variable</th>
+        <th>Mean</th>
+        <th>Median</th>
+        <th>Range</th>
+      </tr>
+      <tr>
+        <td>Age</td>
+        <td>52.62</td>
+        <td>56.00</td>
+        <td>18–80</td>
+      </tr>
+      <tr>
+        <td>Income-to-poverty ratio</td>
+        <td>2.92</td>
+        <td>2.82</td>
+        <td>0–5</td>
+      </tr>
+      <tr>
+        <td>BMI</td>
+        <td>29.67</td>
+        <td>28.30</td>
+        <td>11.1–74.8</td>
+      </tr>
+      <tr>
+        <td>Waist circumference</td>
+        <td>100.50</td>
+        <td>99.10</td>
+        <td>60–187</td>
+      </tr>
+      <tr>
+        <td>Mean systolic BP</td>
+        <td>122.34</td>
+        <td>120.00</td>
+        <td>70–232.33</td>
+      </tr>
+      <tr>
+        <td>Mean diastolic BP</td>
+        <td>74.44</td>
+        <td>73.67</td>
+        <td>34–139</td>
+      </tr>
+    </table>
+    <p>
+      Age is concentrated in older groups and has a spike at 80 due to
+      top-coding. INDFMPIR has a spike at 5 due to its upper coding limit. BMI
+      and waist circumference are right-skewed; blood pressure distributions
+      have moderate right tails.
+    </p>
+    <h3>5.2 Class-wise comparisons</h3>
+    <p>
+      Median age is higher in Prediabetes and Diabetes than Normal. BMI and
+      waist circumference medians rise from Normal through Prediabetes to
+      Diabetes. Systolic blood pressure medians are higher in Prediabetes and
+      Diabetes, while diastolic medians are similar. The Diabetes group has a
+      somewhat lower median income-to-poverty ratio, with substantial overlap.
+      Outliers were retained rather than removed automatically.
+    </p>
+    <h3>5.3 Categorical variables</h3>
+    <p>
+      Gender: male 2,703 (45.10%), female 3,293 (54.90%). Race/ethnicity:
+      Mexican American 429 (7.15%); Other Hispanic 620 (10.34%); Non-Hispanic
+      White 3,520 (58.71%); Non-Hispanic Black 711 (11.86%); Non-Hispanic Asian
+      329 (5.49%); Other Race including Multi-Racial 387 (6.45%). The
+      Non-Hispanic Black category has relatively higher representation in
+      Prediabetes and Diabetes than Normal within this sample.
+    </p>
+    <h3>5.4 Spearman correlation</h3>
+    <table>
+      <tr>
+        <th>Pair</th>
+        <th>ρ</th>
+      </tr>
+      <tr>
+        <td>BMI and waist circumference</td>
+        <td>0.90</td>
+      </tr>
+      <tr>
+        <td>Systolic and diastolic BP</td>
+        <td>0.60</td>
+      </tr>
+      <tr>
+        <td>Age and systolic BP</td>
+        <td>0.40</td>
+      </tr>
+      <tr>
+        <td>BMI and diastolic BP</td>
+        <td>0.24</td>
+      </tr>
+      <tr>
+        <td>Waist and diastolic BP</td>
+        <td>0.24</td>
+      </tr>
+      <tr>
+        <td>Age and waist circumference</td>
+        <td>0.21</td>
+      </tr>
+    </table>
+    <p>
+      The high BMI–waist correlation indicates overlapping information. Systolic
+      and diastolic BP are also positively correlated. These associations may
+      affect coefficient and feature-importance interpretation.
+    </p>
+    <h2>6. Preprocessing</h2>
+    <p>
+      The data were split into 4,796 training and 1,200 test observations using
+      an 80/20 stratified split with random_state=42. Six numerical features
+      were median-imputed and standardized. Gender and race/ethnicity were
+      imputed with the most frequent category and one-hot encoded using
+      handle_unknown="ignore". A ColumnTransformer combined both pipelines.
+      Fitting was restricted to the training set; test data were transformed
+      with the fitted pipeline. The transformed dimensions were 4,796 × 14 and
+      1,200 × 14, with no remaining missing values.
+    </p>
+    <h2>7. Unsupervised analysis</h2>
+    <h3>7.1 PCA</h3>
+    <p>
+      The first two principal components explained approximately 51.02% of
+      variance; the first five explained 86.74%. Two later directions had zero
+      variance, consistent with linear dependencies from one-hot encoding all
+      categories without dropping a reference category. The first-two-component
+      projection showed substantial overlap among target classes.
+    </p>
+    <h3>7.2 K-Means</h3>
+    <p>
+      Values of k from 2 to 8 were investigated. Inertia declined smoothly
+      without a pronounced elbow. The highest silhouette score was for k=2
+      (0.1973), marginally above k=3 (0.1965), but the values were low and
+      indicated weak separation.
+    </p>
+    <table>
+      <tr>
+        <th>Cluster</th>
+        <th>n</th>
+        <th>Share</th>
+        <th>Diabetes</th>
+        <th>Normal</th>
+        <th>Prediabetes</th>
+      </tr>
+      <tr>
+        <td>0</td>
+        <td>2,420</td>
+        <td>50.46%</td>
+        <td>24.01%</td>
+        <td>38.97%</td>
+        <td>37.02%</td>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>2,376</td>
+        <td>49.54%</td>
+        <td>8.29%</td>
+        <td>70.62%</td>
+        <td>21.09%</td>
+      </tr>
+    </table>
+    <p>
+      Cluster 0 contains a larger combined share of Diabetes and Prediabetes;
+      Cluster 1 is predominantly Normal. These are exploratory groupings, not
+      sharply separated clinical populations.
+    </p>
+    <h2>8. Supervised classification</h2>
+    <p>
+      The models were evaluated on the same 1,200-observation test set.
+      Accuracy, precision, recall and F1-score were examined. Macro averages
+      weight each class equally.
+    </p>
+    <table>
+      <tr>
+        <th>Model</th>
+        <th>Accuracy</th>
+        <th>Macro precision</th>
+        <th>Macro recall</th>
+        <th>Macro F1</th>
+        <th>Weighted F1</th>
+      </tr>
+      <tr>
+        <td>Dummy</td>
+        <td>0.5467</td>
+        <td>0.1822</td>
+        <td>0.3333</td>
+        <td>0.2356</td>
+        <td>0.3864</td>
+      </tr>
+      <tr>
+        <td>Logistic Regression</td>
+        <td>0.5958</td>
+        <td>0.5288</td>
+        <td>0.4839</td>
+        <td>0.4935</td>
+        <td>0.5738</td>
+      </tr>
+      <tr>
+        <td>Decision Tree</td>
+        <td>0.5242</td>
+        <td>0.4558</td>
+        <td>0.4510</td>
+        <td>0.4529</td>
+        <td>0.5243</td>
+      </tr>
+      <tr>
+        <td>Random Forest</td>
+        <td>0.5517</td>
+        <td>0.4908</td>
+        <td>0.4898</td>
+        <td>0.4892</td>
+        <td>0.5583</td>
+      </tr>
+      <tr>
+        <td>SVM</td>
+        <td>0.5367</td>
+        <td>0.5077</td>
+        <td>0.5360</td>
+        <td>0.5032</td>
+        <td>0.5544</td>
+      </tr>
+      <tr>
+        <td>Tuned Logistic Regression</td>
+        <td>0.5592</td>
+        <td>0.5106</td>
+        <td>0.5394</td>
+        <td>0.5112</td>
+        <td>0.5713</td>
+      </tr>
+      <tr>
+        <td>Tuned SVM</td>
+        <td>0.5392</td>
+        <td>0.5051</td>
+        <td>0.5293</td>
+        <td>0.5026</td>
+        <td>0.5563</td>
+      </tr>
+    </table>
+    <h3>8.1 Baseline</h3>
+    <p>
+      The most-frequent Dummy Classifier predicted Normal for every observation.
+      It achieved 0.5467 accuracy but only 0.2356 macro F1, showing why accuracy
+      alone is insufficient.
+    </p>
+    <h3>8.2 Initial models</h3>
+    <p>
+      Logistic Regression achieved 0.5958 accuracy and 0.4935 macro F1. Decision
+      Tree achieved 0.5242 accuracy and 0.4529 macro F1. Random Forest achieved
+      0.5517 accuracy and 0.4892 macro F1. RBF SVM achieved 0.5367 accuracy and
+      0.5032 macro F1; among initial models it had the highest macro recall
+      (0.5360) and macro F1.
+    </p>
+    <h2>9. Hyperparameter tuning</h2>
+    <p>
+      GridSearchCV used stratified five-fold cross-validation, shuffle=True,
+      random_state=42 and macro F1 scoring. Preprocessing was included inside
+      each pipeline to avoid fitting transformations outside cross-validation
+      folds.
+    </p>
+    <h3>9.1 Tuned Logistic Regression</h3>
+    <p>
+      The grid tested C values 0.01, 0.1, 1, 10 and 100 with class_weight None
+      or balanced. Best parameters were C=0.1 and class_weight="balanced"; best
+      CV macro F1 was approximately 0.5108. Test macro F1 was 0.5112, macro
+      recall 0.5394 and accuracy 0.5592.
+    </p>
+    <h3>9.2 Tuned SVM</h3>
+    <p>
+      The grid tested C values 0.1, 1 and 10; gamma values scale, 0.01 and 0.1;
+      and class_weight None or balanced. Best parameters were C=10, gamma=0.1
+      and class_weight="balanced". Best CV macro F1 was approximately 0.5118.
+      Test macro F1 was 0.5026 and accuracy 0.5392.
+    </p>
+    <p>
+      Tuned Logistic Regression was selected when balanced class performance was
+      prioritized. Original Logistic Regression remained the accuracy leader.
+    </p>
+    <h2>10. Confusion matrices and interpretation</h2>
+    <p>
+      Rows are actual classes and columns are predicted classes in the order
+      Normal, Prediabetes, Diabetes.
+    </p>
+    <table>
+      <tr>
+        <th>Original Logistic Regression</th>
+        <th>Pred Normal</th>
+        <th>Pred Prediabetes</th>
+        <th>Pred Diabetes</th>
+      </tr>
+      <tr>
+        <td>Actual Normal</td>
+        <td>540</td>
+        <td>91</td>
+        <td>25</td>
+      </tr>
+      <tr>
+        <td>Actual Prediabetes</td>
+        <td>197</td>
+        <td>119</td>
+        <td>34</td>
+      </tr>
+      <tr>
+        <td>Actual Diabetes</td>
+        <td>82</td>
+        <td>56</td>
+        <td>56</td>
+      </tr>
+    </table>
+    <table>
+      <tr>
+        <th>Tuned Logistic Regression</th>
+        <th>Pred Normal</th>
+        <th>Pred Prediabetes</th>
+        <th>Pred Diabetes</th>
+      </tr>
+      <tr>
+        <td>Actual Normal</td>
+        <td>426</td>
+        <td>174</td>
+        <td>56</td>
+      </tr>
+      <tr>
+        <td>Actual Prediabetes</td>
+        <td>127</td>
+        <td>128</td>
+        <td>95</td>
+      </tr>
+      <tr>
+        <td>Actual Diabetes</td>
+        <td>26</td>
+        <td>51</td>
+        <td>117</td>
+      </tr>
+    </table>
+    <p>
+      Tuned Logistic Regression correctly classified 117 Diabetes observations
+      versus 56 for the original model, and 128 Prediabetes observations versus
+      119. Correct Normal predictions decreased from 540 to 426. This shift
+      explains the increase in macro metrics and reduction in overall accuracy.
+    </p>
+    <h2>11. Model interpretation</h2>
+    <h3>11.1 Logistic Regression coefficients</h3>
+    <p>
+      For the Diabetes class, age had a positive coefficient of approximately
+      0.5135 and waist circumference approximately 0.4858. For Normal, age and
+      waist circumference had negative coefficients of approximately -0.7112 and
+      -0.4399. These are class-specific multinomial model scores conditional on
+      the other predictors; they are not causal effects.
+    </p>
+    <h3>11.2 Random Forest importance</h3>
+    <table>
+      <tr>
+        <th>Predictor</th>
+        <th>Importance</th>
+      </tr>
+      <tr>
+        <td>Age</td>
+        <td>0.1898</td>
+      </tr>
+      <tr>
+        <td>Waist circumference</td>
+        <td>0.1650</td>
+      </tr>
+      <tr>
+        <td>BMI</td>
+        <td>0.1545</td>
+      </tr>
+      <tr>
+        <td>Mean systolic BP</td>
+        <td>0.1456</td>
+      </tr>
+      <tr>
+        <td>Mean diastolic BP</td>
+        <td>0.1396</td>
+      </tr>
+      <tr>
+        <td>Income-to-poverty ratio</td>
+        <td>0.1192</td>
+      </tr>
+    </table>
+    <p>
+      The six numerical predictors together account for approximately 91.37% of
+      reported feature importance. Correlated predictors may share or
+      redistribute importance, so individual values should be interpreted
+      cautiously.
+    </p>
+    <h2>12. Discussion</h2>
+    <p>
+      EDA showed that age, BMI, waist circumference and systolic blood pressure
+      differ across target groups. PCA retained substantial variance in a
+      smaller number of dimensions, but the two-dimensional projection showed
+      overlap. K-Means produced clusters with different target compositions but
+      low silhouette values. Supervised models learned useful patterns beyond
+      the Dummy baseline, although classification remained moderate. The
+      original Logistic Regression prioritized overall accuracy; tuned Logistic
+      Regression improved macro performance and Diabetes recall through class
+      balancing.
+    </p>
+    <h2>13. Limitations</h2>
+    <ol>
+      <li>
+        The target is an operational combination of self-report and HbA1c, not a
+        clinical diagnosis.
+      </li>
+      <li>
+        Only eight predictors were used; other non-leaking variables may add
+        information.
+      </li>
+      <li>
+        Missingness mechanisms were not established; median and most-frequent
+        imputation may affect results.
+      </li>
+      <li>
+        Class imbalance affects model performance and metric interpretation.
+      </li>
+      <li>
+        NHANES survey weights, strata and PSUs were not incorporated; results
+        are not national estimates.
+      </li>
+      <li>
+        A single stratified split was used, and test results were reviewed
+        during model comparison; independent validation is needed.
+      </li>
+      <li>
+        BMI and waist circumference are strongly correlated, complicating
+        individual coefficient and feature-importance interpretation.
+      </li>
+    </ol>
+    <h2>14. Future work</h2>
+    <p>
+      Future work could evaluate additional non-leaking predictors, alternative
+      algorithms, broader hyperparameter searches, resampling strategies applied
+      within training folds, repeated stratified cross-validation, an
+      independent external test dataset and survey-aware methods for
+      population-level inference.
+    </p>
+    <h2>15. Conclusion</h2>
+    <p>
+      This project implemented a complete statistical learning workflow using
+      NHANES 2021–2023 data. A final sample of 5,996 adults and eight predictors
+      was used to explore diabetes-related classification. PCA's first five
+      components explained 86.74% of variance. K-Means suggested two groups with
+      different class compositions but weak separation. Original Logistic
+      Regression achieved the highest accuracy (59.58%); tuned Logistic
+      Regression achieved the highest macro F1 (0.5112) and macro recall
+      (0.5394), improving Diabetes recall from approximately 0.29 to 0.60. Age
+      and anthropometric measures were among the most influential predictors.
+      The models provide exploratory evidence of predictive associations but are
+      not clinically validated diagnostic tools.
+    </p>
+    <h2>References and resources</h2>
+    <ol>
+      <li>
+        CDC/NCHS. National Health and Nutrition Examination Survey, August
+        2021–August 2023.
+        <a href="https://wwwn.cdc.gov/nchs/nhanes/"
+          >https://wwwn.cdc.gov/nchs/nhanes/</a
+        >
+      </li>
+      <li>
+        CDC/NCHS. NHANES Tutorials.
+        <a href="https://wwwn.cdc.gov/nchs/nhanes/tutorials/default.aspx"
+          >https://wwwn.cdc.gov/nchs/nhanes/tutorials/default.aspx</a
+        >
+      </li>
+      <li>
+        CDC/NCHS. NHANES Statistical Analysis Guidelines.
+        <a href="https://wwwn.cdc.gov/nchs/QualityAnalysesGuidelines.aspx"
+          >https://wwwn.cdc.gov/nchs/QualityAnalysesGuidelines.aspx</a
+        >
+      </li>
+      <li>
+        American Diabetes Association. Standards of Care in Diabetes—2026,
+        Section 2: Diagnosis and Classification of Diabetes.
+        <a
+          href="https://diabetesjournals.org/care/article/49/Supplement_1/S27/163926/2-Diagnosis-and-Classification-of-Diabetes"
+          >ADA reference</a
+        >
+      </li>
+      <li>
+        Project notebooks: 01_data_acquisition; 02_data_preparation;
+        03_exploratory_data_analysis; 04_preprocessing;
+        05_unsupervised_analysis; 06_supervised_classification.
+      </li>
+    </ol>
+    <p>
+      <b>Software:</b> Python, NumPy, pandas, Matplotlib, Seaborn, SciPy,
+      scikit-learn and pyreadstat.
+    </p>
+    <p class="noprint"><a href="index.html">← Return to project website</a></p>
+  </body>
+</html>

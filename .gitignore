@@ -1,0 +1,30 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Raw NHANES data
+data/raw/
+
+# Processed datasets
+data/processed/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Editor settings
+.vscode/
+
+# Duplicate notebook HTML exports and archive
+outputs/reports/

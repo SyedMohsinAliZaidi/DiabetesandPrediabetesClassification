@@ -1,0 +1,1657 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Complete academic project on diabetes and prediabetes classification using NHANES 2021–2023, with report and six executed notebooks."
+    />
+    <title>Diabetes & Prediabetes Classification | Syed Mohsin Ali Zaidi</title>
+    <style>
+      :root {
+        --bg: #08111f;
+        --panel: #101d30;
+        --panel2: #14243a;
+        --line: #263951;
+        --text: #edf4ff;
+        --muted: #a8b8ce;
+        --teal: #42d6c5;
+        --blue: #72a7ff;
+        --violet: #b8a1ff;
+        --gold: #f3c878;
+        --max: 1180px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 80px;
+      }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 75% -15%, #183452 0, transparent 42%),
+          var(--bg);
+        color: var(--text);
+        font:
+          16px/1.65 Inter,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          sans-serif;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .wrap {
+        width: min(var(--max), calc(100% - 36px));
+        margin: auto;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: #08111fee;
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav {
+        height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .brand {
+        font-weight: 850;
+        letter-spacing: 0.03em;
+      }
+      .brand span {
+        color: var(--teal);
+      }
+      nav {
+        display: flex;
+        gap: 17px;
+        flex-wrap: wrap;
+      }
+      nav a {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      nav a:hover {
+        color: var(--teal);
+      }
+      .hero {
+        padding: 76px 0 55px;
+        display: grid;
+        grid-template-columns: 1.3fr 0.7fr;
+        gap: 38px;
+        align-items: center;
+      }
+      .eyebrow,
+      .kicker {
+        color: var(--teal);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+      .dot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--teal);
+        margin-right: 8px;
+      }
+      h1 {
+        font-size: clamp(42px, 6vw, 70px);
+        line-height: 1.02;
+        letter-spacing: -0.055em;
+        margin: 20px 0;
+      }
+      h1 em {
+        font-style: normal;
+        color: var(--teal);
+      }
+      h2 {
+        font-size: clamp(27px, 4vw, 40px);
+        line-height: 1.13;
+        letter-spacing: -0.04em;
+        margin: 8px 0 12px;
+      }
+      h3 {
+        font-size: 17px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 8px 0;
+        color: #c1cee0;
+      }
+      .lead {
+        font-size: 18px;
+        max-width: 680px;
+      }
+      .meta {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+        margin: 23px 0;
+      }
+      .pill {
+        font-size: 11px;
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        padding: 7px 11px;
+        background: #102039;
+        color: #c5d4e8;
+      }
+      .btn {
+        display: inline-block;
+        padding: 11px 15px;
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: 800;
+        margin: 3px 6px 3px 0;
+        border: 1px solid var(--line);
+      }
+      .primary {
+        background: var(--teal);
+        color: #07141d;
+        border-color: var(--teal);
+      }
+      .secondary {
+        background: #102039;
+      }
+      .hero-card,
+      .panel {
+        background: linear-gradient(145deg, #142943, #0e1a2c);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 22px;
+      }
+      .big {
+        font-size: 56px;
+        font-weight: 850;
+        letter-spacing: -0.06em;
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .bar {
+        height: 8px;
+        background: #263a53;
+        border-radius: 20px;
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        background: var(--teal);
+      }
+      section {
+        padding: 62px 0;
+        border-top: 1px solid #1e3047;
+      }
+      .head {
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+        align-items: end;
+        margin-bottom: 24px;
+      }
+      .intro {
+        max-width: 570px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .grid {
+        display: grid;
+        gap: 14px;
+      }
+      .two {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .three {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .four {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .stat {
+        font-size: 32px;
+        font-weight: 850;
+        letter-spacing: -0.05em;
+      }
+      .statlabel {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .panel p,
+      .panel li {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .panel ul {
+        padding-left: 19px;
+      }
+      .tablewrap {
+        overflow: auto;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        margin: 15px 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 650px;
+        background: #0e1a2b;
+        font-size: 12px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 11px 13px;
+        border-bottom: 1px solid #23364e;
+      }
+      th {
+        background: #14243a;
+        color: #a9bdd5;
+        text-transform: uppercase;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+      }
+      td {
+        color: #dce7f5;
+      }
+      tr:last-child td {
+        border: 0;
+      }
+      .note {
+        border-left: 3px solid var(--gold);
+        background: #241f19;
+        padding: 14px 17px;
+        border-radius: 0 11px 11px 0;
+        color: #e8d9ba;
+        font-size: 12px;
+        margin: 15px 0;
+      }
+      .callout {
+        background: linear-gradient(120deg, #102d3a, #152441);
+        border: 1px solid #2c5a65;
+        border-radius: 16px;
+        padding: 20px;
+      }
+      .callout strong {
+        color: var(--teal);
+      }
+      .code-link {
+        color: var(--teal);
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .notebook {
+        padding: 0;
+        overflow: hidden;
+      }
+      .notebook-head {
+        padding: 19px 21px;
+      }
+      .notebook iframe {
+        width: 100%;
+        height: 780px;
+        border: 0;
+        background: #fff;
+      }
+      .nbtools {
+        padding: 0 20px 18px;
+      }
+      .metric {
+        display: grid;
+        grid-template-columns: 145px 1fr 54px;
+        gap: 10px;
+        align-items: center;
+        font-size: 12px;
+        margin: 11px 0;
+      }
+      .metric .bar {
+        height: 9px;
+      }
+      .metric i {
+        background: linear-gradient(90deg, var(--teal), var(--blue));
+      }
+      .tag {
+        font-size: 10px;
+        color: var(--teal);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        font-weight: 800;
+      }
+      details {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #0e1a2b;
+        padding: 14px 17px;
+        margin: 10px 0;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 750;
+        font-size: 13px;
+      }
+      details p,
+      details li {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      footer {
+        padding: 32px 0 45px;
+        color: var(--muted);
+        font-size: 11px;
+        border-top: 1px solid var(--line);
+      }
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+      @media (max-width: 850px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .four {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .three {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 620px) {
+        .wrap {
+          width: calc(100% - 26px);
+        }
+        .nav {
+          height: auto;
+          min-height: 65px;
+          align-items: flex-start;
+          padding: 15px 0;
+          flex-direction: column;
+        }
+        nav {
+          gap: 12px;
+        }
+        .hero {
+          padding: 48px 0;
+        }
+        .two,
+        .three,
+        .four {
+          grid-template-columns: 1fr;
+        }
+        .head {
+          display: block;
+        }
+        .notebook iframe {
+          height: 600px;
+        }
+        .metric {
+          grid-template-columns: 115px 1fr 48px;
+        }
+      }
+
+      .notebook-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .nb-card {
+        background: linear-gradient(145deg, #142943, #0e1a2c);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 21px;
+        min-width: 0;
+      }
+      .nb-card .nb-number {
+        font-size: 11px;
+        color: var(--teal);
+        font-weight: 850;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+      .nb-card h3 {
+        font-size: 19px;
+        margin: 8px 0;
+      }
+      .nb-card .nb-summary {
+        font-size: 13px;
+        color: var(--muted);
+        min-height: 44px;
+      }
+      .nb-outcomes {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+        margin: 15px 0;
+      }
+      .nb-outcome {
+        background: #0b1727;
+        border: 1px solid #263951;
+        border-radius: 10px;
+        padding: 11px;
+      }
+      .nb-outcome strong {
+        display: block;
+        color: var(--text);
+        font-size: 17px;
+      }
+      .nb-outcome span {
+        display: block;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.4;
+        margin-top: 3px;
+      }
+      .nb-topics {
+        font-size: 12px;
+        color: #c1cee0;
+        margin: 12px 0 16px;
+        padding-left: 18px;
+      }
+      .nb-topics li {
+        margin: 5px 0;
+      }
+      .nb-expand {
+        margin-top: 13px;
+      }
+      .nb-expand summary {
+        color: var(--teal);
+        padding: 3px 0;
+      }
+      .nb-expand iframe {
+        display: block;
+        width: 100%;
+        height: 780px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #fff;
+        margin-top: 14px;
+      }
+      .nb-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+      @media (max-width: 760px) {
+        .notebook-grid {
+          grid-template-columns: 1fr;
+        }
+        .nb-card .nb-summary {
+          min-height: 0;
+        }
+        .nb-expand iframe {
+          height: 620px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="#top">MOHSIN<span>.</span></a>
+        <nav>
+          <a href="#overview">Overview</a><a href="#data">Data dictionary</a
+          ><a href="#eda">EDA</a><a href="#method">Methodology</a
+          ><a href="#results">Results</a><a href="#report">Full report</a
+          ><a href="#notebooks">Notebooks</a
+          ><a href="#limitations">Limitations</a>
+        </nav>
+      </div>
+    </header>
+    <main id="top">
+      <div class="wrap hero">
+        <div>
+          <div class="eyebrow">
+            <span class="dot"></span> Statistical Learning & Data Analysis ·
+            Assignment 4
+          </div>
+          <h1>Diabetes &<br /><em>Prediabetes</em><br />Classification</h1>
+          <p class="lead">
+            A complete statistical learning study using NHANES 2021–2023: from
+            raw survey files and variable-level exploration to dimensionality
+            reduction, clustering, classification and model interpretation.
+          </p>
+          <div class="meta">
+            <span class="pill">NHANES 2021–2023</span
+            ><span class="pill">5,996 adult participants</span
+            ><span class="pill">8 predictors</span
+            ><span class="pill">6 executed notebooks</span>
+          </div>
+          <a class="btn primary" href="#results">Explore findings ↓</a
+          ><a class="btn secondary" href="report.html"
+            >Read complete report ↗</a
+          >
+          <div class="muted" style="margin-top: 16px">
+            Syed Mohsin Ali Zaidi · Matricola D03000317 · Università degli Studi
+            di Napoli Federico II
+          </div>
+        </div>
+        <aside class="hero-card">
+          <div class="tag">Final analytical cohort</div>
+          <div class="big">5,996</div>
+          <div class="muted">classified adults · 8 explanatory variables</div>
+          <div style="margin-top: 22px">
+            <div class="muted">Normal · 54.65%</div>
+            <div class="bar"><i style="width: 54.65%"></i></div>
+            <div class="muted" style="margin-top: 10px">
+              Prediabetes · 29.14%
+            </div>
+            <div class="bar">
+              <i style="width: 29.14%; background: var(--blue)"></i>
+            </div>
+            <div class="muted" style="margin-top: 10px">Diabetes · 16.21%</div>
+            <div class="bar">
+              <i style="width: 16.21%; background: var(--violet)"></i>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <section id="overview">
+        <div class="wrap">
+          <div class="head">
+            <div>
+              <div class="kicker">01 · Project overview</div>
+              <h2>What this project investigates</h2>
+            </div>
+            <p class="intro">
+              Can demographic, socioeconomic, anthropometric and blood-pressure
+              indicators help distinguish adults classified as Normal,
+              Prediabetes or Diabetes? The work answers this through six
+              documented and executed notebook stages.
+            </p>
+          </div>
+          <div class="grid three">
+            <div class="panel">
+              <div class="stat">5</div>
+              <div class="statlabel">NHANES source files</div>
+              <h3>Integrated by SEQN</h3>
+              <p>
+                Demographics, diabetes questionnaire, glycohemoglobin, body
+                measurements and blood pressure.
+              </p>
+            </div>
+            <div class="panel">
+              <div class="stat">14</div>
+              <div class="statlabel">Processed model features</div>
+              <h3>After encoding</h3>
+              <p>
+                Six standardized numerical features and eight one-hot encoded
+                categorical indicators.
+              </p>
+            </div>
+            <div class="panel">
+              <div class="stat">7</div>
+              <div class="statlabel">Compared model configurations</div>
+              <h3>Baseline through tuned</h3>
+              <p>
+                Dummy, Logistic Regression, Decision Tree, Random Forest, SVM
+                and two tuned models.
+              </p>
+            </div>
+          </div>
+          <div class="callout" style="margin-top: 14px">
+            <strong>Research objective.</strong> Evaluate classification
+            performance and understand how selected predictors relate to the
+            three operational glycemic categories. This is exploratory academic
+            modeling, not clinical diagnosis.
+          </div>
+        </div>
+      </section>
+      <section id="data">
+        <div class="wrap">
+          <div class="head">
+            <div>
+              <div class="kicker">02 · Data architecture</div>
+              <h2>How the NHANES data work</h2>
+            </div>
+            <p class="intro">
+              NHANES stores different kinds of information in separate component
+              files. Each file refers to the same participant through SEQN,
+              allowing records to be joined while preserving the source of each
+              measurement.
+            </p>
+          </div>
+          <div class="grid two">
+            <div class="panel">
+              <h3>Five source components</h3>
+              <ul>
+                <li>
+                  <b>DEMO_L.xpt</b> — demographic and household information
+                </li>
+                <li>
+                  <b>DIQ_L.xpt</b> — self-reported diabetes and prediabetes
+                  questionnaire responses
+                </li>
+                <li><b>GHB_L.xpt</b> — laboratory glycohemoglobin (HbA1c)</li>
+                <li>
+                  <b>BMX_L.xpt</b> — body measurements, including BMI and waist
+                  circumference
+                </li>
+                <li>
+                  <b>BPXO_L.xpt</b> — up to three oscillometric blood-pressure
+                  readings
+                </li>
+              </ul>
+            </div>
+            <div class="panel">
+              <h3>Integration and selection</h3>
+              <p>
+                The five files were merged using the participant identifier
+                <b>SEQN</b>. The merged table contained 11,933 records and 69
+                variables. The adult cohort contained 8,153 people; 6,002 had
+                valid HbA1c; six of those were unclassified under the target
+                rules and excluded, leaving 5,996.
+              </p>
+            </div>
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Selection step</th>
+                  <th>Participants</th>
+                  <th>Meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Initial merged data</td>
+                  <td>11,933</td>
+                  <td>All available merged demographic records</td>
+                </tr>
+                <tr>
+                  <td>Adults aged ≥18</td>
+                  <td>8,153</td>
+                  <td>Age-based study population</td>
+                </tr>
+                <tr>
+                  <td>Valid HbA1c</td>
+                  <td>6,002</td>
+                  <td>Eligible for HbA1c-based target construction</td>
+                </tr>
+                <tr>
+                  <td>Final classified sample</td>
+                  <td>5,996</td>
+                  <td>Six unclassified observations excluded</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note">
+            NHANES is a complex survey. Although design variables and a
+            glycohemoglobin subsample weight are present in the source files,
+            the classification workflow did not incorporate survey weights,
+            strata or primary sampling units. Model results are not national
+            population estimates.
+          </div>
+        </div>
+      </section>
+      <section id="dictionary">
+        <div class="wrap">
+          <div class="head">
+            <div>
+              <div class="kicker">03 · Variable dictionary</div>
+              <h2>Every variable in the modeling dataset</h2>
+            </div>
+            <p class="intro">
+              The final model uses eight predictors. Target-defining variables
+              are deliberately kept out of the predictor matrix to prevent
+              direct leakage.
+            </p>
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th>Meaning</th>
+                  <th>Source / construction</th>
+                  <th>Role</th>
+                  <th>EDA / modeling note</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>RIDAGEYR</td>
+                  <td>Age in years at screening</td>
+                  <td>DEMO_L</td>
+                  <td>Numerical predictor</td>
+                  <td>Range 18–80; age 80 is top-coded in NHANES.</td>
+                </tr>
+                <tr>
+                  <td>RIAGENDR</td>
+                  <td>Gender</td>
+                  <td>DEMO_L</td>
+                  <td>Categorical predictor</td>
+                  <td>Encoded as indicator variables.</td>
+                </tr>
+                <tr>
+                  <td>RIDRETH3</td>
+                  <td>Race and Hispanic origin</td>
+                  <td>DEMO_L</td>
+                  <td>Categorical predictor</td>
+                  <td>
+                    Six represented categories; encoded with one-hot indicators.
+                  </td>
+                </tr>
+                <tr>
+                  <td>INDFMPIR</td>
+                  <td>Family income-to-poverty ratio</td>
+                  <td>DEMO_L</td>
+                  <td>Numerical predictor</td>
+                  <td>
+                    Mean 2.92, median 2.82; upper-capped at 5; 12.81% missing.
+                  </td>
+                </tr>
+                <tr>
+                  <td>BMXBMI</td>
+                  <td>Body mass index</td>
+                  <td>BMX_L</td>
+                  <td>Numerical predictor</td>
+                  <td>
+                    Mean 29.67, median 28.30; right-skewed; 1.43% missing.
+                  </td>
+                </tr>
+                <tr>
+                  <td>BMXWAIST</td>
+                  <td>Waist circumference</td>
+                  <td>BMX_L</td>
+                  <td>Numerical predictor</td>
+                  <td>Mean 100.50, median 99.10; 4.60% missing.</td>
+                </tr>
+                <tr>
+                  <td>Mean_Systolic_BP</td>
+                  <td>Mean of available systolic readings</td>
+                  <td>Calculated from BPXOSY1–3</td>
+                  <td>Numerical predictor</td>
+                  <td>Mean 122.34, median 120.00; 3.17% missing.</td>
+                </tr>
+                <tr>
+                  <td>Mean_Diastolic_BP</td>
+                  <td>Mean of available diastolic readings</td>
+                  <td>Calculated from BPXODI1–3</td>
+                  <td>Numerical predictor</td>
+                  <td>Mean 74.44, median 73.67; 3.17% missing.</td>
+                </tr>
+                <tr>
+                  <td>DIQ010</td>
+                  <td>Doctor told participant they have diabetes</td>
+                  <td>DIQ_L</td>
+                  <td>Target construction only</td>
+                  <td>Excluded from predictors to prevent target leakage.</td>
+                </tr>
+                <tr>
+                  <td>DIQ160</td>
+                  <td>Ever told participant they have prediabetes</td>
+                  <td>DIQ_L</td>
+                  <td>Target construction only</td>
+                  <td>Questionnaire response used in operational target.</td>
+                </tr>
+                <tr>
+                  <td>LBXGH</td>
+                  <td>Glycohemoglobin / HbA1c (%)</td>
+                  <td>GHB_L</td>
+                  <td>Target construction only</td>
+                  <td>
+                    HbA1c thresholds: &lt;5.7 normal; 5.7–&lt;6.5 prediabetes;
+                    ≥6.5 diabetes.
+                  </td>
+                </tr>
+                <tr>
+                  <td>DIQ050 / DIQ070</td>
+                  <td>Insulin / diabetes medication items</td>
+                  <td>DIQ_L</td>
+                  <td>Excluded from primary predictors</td>
+                  <td>Conditional questionnaire/treatment information.</td>
+                </tr>
+                <tr>
+                  <td>SEQN</td>
+                  <td>Participant sequence identifier</td>
+                  <td>All component files</td>
+                  <td>Join/audit key only</td>
+                  <td>Not used as a model predictor.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="grid two">
+            <div class="panel">
+              <h3>How blood pressure features were created</h3>
+              <p>
+                For each participant, the available systolic readings BPXOSY1,
+                BPXOSY2 and BPXOSY3 were averaged to form Mean_Systolic_BP. The
+                corresponding diastolic readings BPXODI1–3 were averaged to form
+                Mean_Diastolic_BP. Missing readings were handled through the
+                aggregation and later imputation pipeline.
+              </p>
+            </div>
+            <div class="panel">
+              <h3>Why HbA1c is not a predictor</h3>
+              <p>
+                HbA1c directly contributes to the target definition. Including
+                it in X would allow the classifier to use part of the rule that
+                created y, overstating predictive performance through target
+                leakage.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="target">
+        <div class="wrap">
+          <div class="head">
+            <div>
+              <div class="kicker">04 · Outcome definition</div>
+              <h2>How the three classes are assigned</h2>
+            </div>
+            <p class="intro">
+              The target is a hierarchical operational classification combining
+              questionnaire evidence and measured HbA1c.
+            </p>
+          </div>
+          <div class="grid three">
+            <div class="panel">
+              <div class="tag">Priority 1</div>
+              <h3>Diabetes</h3>
+              <p>DIQ010 = 1 <b>or</b> HbA1c ≥ 6.5%.</p>
+            </div>
+            <div class="panel">
+              <div class="tag">Priority 2</div>
+              <h3>Prediabetes</h3>
+              <p>
+                Not already Diabetes, and (DIQ010 = 3 or DIQ160 = 1 or HbA1c
+                from 5.7% to &lt;6.5%).
+              </p>
+            </div>
+            <div class="panel">
+              <div class="tag">Priority 3</div>
+              <h3>Normal</h3>
+              <p>DIQ010 = 2 and DIQ160 = 2 and HbA1c &lt; 5.7%.</p>
+            </div>
+          </div>
+          <div class="note">
+            Participants not meeting any rule were marked Unclassified. Six were
+            excluded. The resulting label is not a clinical diagnosis and may
+            combine historical self-report with current laboratory measurement.
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Target class</th>
+                  <th>n</th>
+                  <th>Share</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Normal</td>
+                  <td>3,277</td>
+                  <td>54.65%</td>
+                </tr>
+                <tr>
+                  <td>Prediabetes</td>
+                  <td>1,747</td>
+                  <td>29.14%</td>
+                </tr>
+                <tr>
+                  <td>Diabetes</td>
+                  <td>972</td>
+                  <td>16.21%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section id="eda">
+        <div class="wrap">
+          <div class="head">
+            <div>
+              <div class="kicker">05 · Exploratory analysis</div>
+              <h2>Variable distributions and relationships</h2>
+            </div>
+            <p class="intro">
+              EDA assessed numerical distributions, class-wise differences,
+              categorical composition, missingness and monotonic associations
+              using Spearman correlation.
+            </p>
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Numerical variable</th>
+                  <th>Mean</th>
+                  <th>Median</th>
+                  <th>Range</th>
+                  <th>Missing</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Age</td>
+                  <td>52.62</td>
+                  <td>56.00</td>
+                  <td>18–80</td>
+                  <td>0%</td>
+                </tr>
+                <tr>
+                  <td>Income-to-poverty ratio</td>
+                  <td>2.92</td>
+                  <td>2.82</td>
+                  <td>0–5</td>
+                  <td>12.81%</td>
+                </tr>
+                <tr>
+                  <td>BMI</td>
+                  <td>29.67</td>
+                  <td>28.30</td>
+                  <td>11.1–74.8</td>
+                  <td>1.43%</td>
+                </tr>
+                <tr>
+                  <td>Waist circumference</td>
+                  <td>100.50</td>
+                  <td>99.10</td>
+                  <td>60–187</td>
+                  <td>4.60%</td>
+                </tr>
+                <tr>
+                  <td>Mean systolic BP</td>
+                  <td>122.34</td>
+                  <td>120.00</td>
+                  <td>70–232.33</td>
+                  <td>3.17%</td>
+                </tr>
+                <tr>
+                  <td>Mean diastolic BP</td>
+                  <td>74.44</td>
+                  <td>73.67</td>
+                  <td>34–139</td>
+                  <td>3.17%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="grid two">
+            <div class="panel">
+              <h3>Patterns across target classes</h3>
+              <ul>
+                <li>
+                  Median age is higher in Prediabetes and Diabetes than Normal.
+                </li>
+                <li>
+                  BMI and waist circumference medians rise from Normal to
+                  Prediabetes to Diabetes.
+                </li>
+                <li>
+                  Systolic BP median is higher in Prediabetes and Diabetes.
+                </li>
+                <li>Diastolic BP medians are relatively similar.</li>
+                <li>
+                  Income median is somewhat lower in Diabetes, with substantial
+                  overlap.
+                </li>
+              </ul>
+            </div>
+            <div class="panel">
+              <h3>Correlation findings</h3>
+              <ul>
+                <li>BMI ↔ waist circumference: <b>ρ = 0.90</b></li>
+                <li>Systolic ↔ diastolic BP: <b>ρ = 0.60</b></li>
+                <li>Age ↔ systolic BP: <b>ρ = 0.40</b></li>
+                <li>BMI ↔ diastolic BP: <b>ρ = 0.24</b></li>
+                <li>Waist ↔ diastolic BP: <b>ρ = 0.24</b></li>
+                <li>Age ↔ waist: <b>ρ = 0.21</b></li>
+              </ul>
+            </div>
+          </div>
+          <div class="panel" style="margin-top: 14px">
+            <h3>Categorical composition</h3>
+            <p>
+              Gender: 2,703 male (45.10%) and 3,293 female (54.90%).
+              Race/ethnicity: Mexican American 429 (7.15%); Other Hispanic 620
+              (10.34%); Non-Hispanic White 3,520 (58.71%); Non-Hispanic Black
+              711 (11.86%); Non-Hispanic Asian 329 (5.49%); Other Race including
+              Multi-Racial 387 (6.45%). Class composition varied, with a
+              relatively higher Non-Hispanic Black share in the Prediabetes and
+              Diabetes groups than in Normal.
+            </p>
+          </div>
+          <div class="note">
+            Missingness was highest for INDFMPIR (768 records). The project
+            retained all 5,996 observations and imputed within the training
+            pipeline. The missingness mechanism was not established. Potential
+            outliers were retained rather than automatically removed.
+          </div>
+        </div>
+      </section>
+      <section id="method">
+        <div class="wrap">
+          <div class="head">
+            <div>
+              <div class="kicker">06 · Modeling workflow</div>
+              <h2>Preprocessing and learning methods</h2>
+            </div>
+            <p class="intro">
+              A stratified 80/20 split with random_state 42 produced 4,796
+              training and 1,200 test observations. Preprocessing was fitted
+              only on training data.
+            </p>
+          </div>
+          <div class="grid two">
+            <div class="panel">
+              <h3>Numerical pipeline</h3>
+              <p>
+                Six numerical variables → median imputation → StandardScaler.
+              </p>
+            </div>
+            <div class="panel">
+              <h3>Categorical pipeline</h3>
+              <p>
+                Gender and race/ethnicity → most-frequent imputation →
+                OneHotEncoder(handle_unknown="ignore").
+              </p>
+            </div>
+          </div>
+          <div class="panel" style="margin-top: 14px">
+            <h3>Unsupervised learning</h3>
+            <p>
+              <b>PCA:</b> first two components explain 51.02%; first five
+              explain 86.74%. Two zero-variance directions are consistent with
+              full one-hot encoding dependencies. <b>K-Means:</b> k = 2–8
+              examined; k = 2 had the highest silhouette score (0.1973), but
+              overall cluster separation was weak.
+            </p>
+          </div>
+          <div class="panel" style="margin-top: 14px">
+            <h3>Supervised algorithms</h3>
+            <p>
+              Dummy Classifier (most frequent); Logistic Regression; balanced
+              Decision Tree; balanced Random Forest (200 trees); RBF-kernel SVM.
+              Logistic Regression and SVM were tuned using stratified five-fold
+              GridSearchCV with macro F1 scoring.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="results">
+        <div class="wrap">
+          <div class="head">
+            <div>
+              <div class="kicker">07 · Classification results</div>
+              <h2>Model comparison</h2>
+            </div>
+            <p class="intro">
+              Macro metrics give equal weight to all classes and are especially
+              useful when the target distribution is imbalanced.
+            </p>
+          </div>
+          <div class="grid two">
+            <div class="panel">
+              <div class="tag">Accuracy leader</div>
+              <div class="stat">59.58%</div>
+              <h3>Original Logistic Regression</h3>
+              <p>Highest overall accuracy and weighted F1 = 0.5738.</p>
+            </div>
+            <div class="panel">
+              <div class="tag">Balanced performance leader</div>
+              <div class="stat" style="color: var(--teal)">0.5112</div>
+              <h3>Tuned Logistic Regression macro F1</h3>
+              <p>
+                Highest macro recall = 0.5394 and macro F1 among the seven
+                configurations.
+              </p>
+            </div>
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Accuracy</th>
+                  <th>Macro precision</th>
+                  <th>Macro recall</th>
+                  <th>Macro F1</th>
+                  <th>Weighted F1</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Dummy</td>
+                  <td>0.5467</td>
+                  <td>0.1822</td>
+                  <td>0.3333</td>
+                  <td>0.2356</td>
+                  <td>0.3864</td>
+                </tr>
+                <tr>
+                  <td>Logistic Regression</td>
+                  <td><b>0.5958</b></td>
+                  <td>0.5288</td>
+                  <td>0.4839</td>
+                  <td>0.4935</td>
+                  <td><b>0.5738</b></td>
+                </tr>
+                <tr>
+                  <td>Decision Tree</td>
+                  <td>0.5242</td>
+                  <td>0.4558</td>
+                  <td>0.4510</td>
+                  <td>0.4529</td>
+                  <td>0.5243</td>
+                </tr>
+                <tr>
+                  <td>Random Forest</td>
+                  <td>0.5517</td>
+                  <td>0.4908</td>
+                  <td>0.4898</td>
+                  <td>0.4892</td>
+                  <td>0.5583</td>
+                </tr>
+                <tr>
+                  <td>SVM</td>
+                  <td>0.5367</td>
+                  <td>0.5077</td>
+                  <td>0.5360</td>
+                  <td>0.5032</td>
+                  <td>0.5544</td>
+                </tr>
+                <tr>
+                  <td>Tuned Logistic Regression</td>
+                  <td>0.5592</td>
+                  <td>0.5106</td>
+                  <td><b>0.5394</b></td>
+                  <td><b>0.5112</b></td>
+                  <td>0.5713</td>
+                </tr>
+                <tr>
+                  <td>Tuned SVM</td>
+                  <td>0.5392</td>
+                  <td>0.5051</td>
+                  <td>0.5293</td>
+                  <td>0.5026</td>
+                  <td>0.5563</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="grid two">
+            <div class="panel">
+              <h3>Effect of Logistic Regression tuning</h3>
+              <p>
+                Diabetes recall increased from approximately 0.29 to 0.60.
+                Prediabetes recall improved from approximately 0.34 to 0.37.
+                Normal recall decreased from approximately 0.82 to 0.65. This
+                reflects a trade-off between minority-class recognition and
+                majority-class accuracy.
+              </p>
+            </div>
+            <div class="panel">
+              <h3>Random Forest importance</h3>
+              <p>
+                Age 0.1898; waist circumference 0.1650; BMI 0.1545; systolic BP
+                0.1456; diastolic BP 0.1396; income-to-poverty ratio 0.1192.
+                These six numerical features account for approximately 91.37% of
+                importance.
+              </p>
+            </div>
+          </div>
+          <div class="note">
+            Model interpretation is not causal. Correlated predictors such as
+            BMI and waist circumference can share or redistribute feature
+            importance. Moderate predictive performance does not support
+            clinical deployment.
+          </div>
+        </div>
+      </section>
+      <section id="report">
+        <div class="wrap">
+          <div class="head">
+            <div>
+              <div class="kicker">08 · Submission-ready report</div>
+              <h2>The complete research report</h2>
+            </div>
+            <p class="intro">
+              The report is available as a standalone page and is also included
+              in the website bundle. It brings the project motivation, data,
+              methods, results, discussion, limitations and references together.
+            </p>
+          </div>
+          <div class="callout">
+            <h3>Read the complete report</h3>
+            <p>
+              Open the full report as a separate document or print/save it as
+              PDF from your browser.
+            </p>
+            <a class="btn primary" href="report.html">Open complete report ↗</a
+            ><a
+              class="btn secondary"
+              href="report.html#print"
+              onclick="window.open('report.html', '_blank')"
+              >Open report for printing</a
+            >
+          </div>
+        </div>
+      </section>
+      <section id="notebooks">
+        <div class="wrap">
+          <div class="head">
+            <div>
+              <div class="kicker">09 · Reproducible notebook archive</div>
+              <h2>Six executed notebooks, clearly organized</h2>
+            </div>
+            <p class="intro">
+              Each stage begins with its purpose and principal findings. Expand
+              a notebook only when you want to inspect the complete original
+              export, including Markdown explanations, source code, printed
+              outputs and plots. The original HTML files are preserved
+              unchanged.
+            </p>
+          </div>
+          <div class="callout" style="margin-bottom: 18px">
+            <strong>How to navigate this section.</strong> Read the short stage
+            summary first. Use “Expand complete notebook” to inspect it here, or
+            open the original notebook in a separate browser tab for a full-page
+            view.
+          </div>
+          <div class="notebook-grid">
+            <article class="nb-card" id="nb-01">
+              <div class="nb-number">Notebook 01 · Data acquisition</div>
+              <h3>Data acquisition & validation</h3>
+              <p class="nb-summary">
+                Introduces the NHANES 2021–2023 source files and verifies that
+                the participant-level data can be integrated reliably.
+              </p>
+              <div class="nb-outcomes">
+                <div class="nb-outcome">
+                  <strong>5 files</strong
+                  ><span>DEMO, DIQ, GHB, BMX and BPXO</span>
+                </div>
+                <div class="nb-outcome">
+                  <strong>11,933</strong
+                  ><span>Demographic reference records</span>
+                </div>
+              </div>
+              <ul class="nb-topics">
+                <li>Inspect XPT files, dimensions and variable names</li>
+                <li>Validate SEQN uniqueness and missing identifiers</li>
+                <li>Review source-specific variables and eligibility</li>
+              </ul>
+              <div class="nb-actions">
+                <a
+                  class="btn secondary"
+                  href="notebooks/01_data_acquisition.html"
+                  target="_blank"
+                  rel="noopener"
+                  >Open original notebook ↗</a
+                >
+              </div>
+              <details class="nb-expand">
+                <summary>
+                  Expand complete notebook: explanations, code, outputs & plots
+                </summary>
+                <iframe
+                  loading="lazy"
+                  title="Notebook 01 complete export"
+                  src="notebooks/01_data_acquisition.html"
+                ></iframe>
+              </details>
+            </article>
+            <article class="nb-card" id="nb-02">
+              <div class="nb-number">Notebook 02 · Data preparation</div>
+              <h3>Data integration & target construction</h3>
+              <p class="nb-summary">
+                Combines the five components, selects the adult HbA1c-eligible
+                cohort, defines the three-class outcome and prepares the
+                modeling table.
+              </p>
+              <div class="nb-outcomes">
+                <div class="nb-outcome">
+                  <strong>5,996</strong
+                  ><span>Classified adult participants</span>
+                </div>
+                <div class="nb-outcome">
+                  <strong>8 + 1</strong
+                  ><span>Eight predictors and one target</span>
+                </div>
+              </div>
+              <ul class="nb-topics">
+                <li>Merge on SEQN and filter adults aged 18+</li>
+                <li>Construct Normal, Prediabetes and Diabetes labels</li>
+                <li>
+                  Exclude target leakage and preserve missing predictors for
+                  pipeline imputation
+                </li>
+              </ul>
+              <div class="nb-actions">
+                <a
+                  class="btn secondary"
+                  href="notebooks/02_data_preparation.html"
+                  target="_blank"
+                  rel="noopener"
+                  >Open original notebook ↗</a
+                >
+              </div>
+              <details class="nb-expand">
+                <summary>
+                  Expand complete notebook: explanations, code, outputs & plots
+                </summary>
+                <iframe
+                  loading="lazy"
+                  title="Notebook 02 complete export"
+                  src="notebooks/02_data_preparation.html"
+                ></iframe>
+              </details>
+            </article>
+            <article class="nb-card" id="nb-03">
+              <div class="nb-number">Notebook 03 · Exploratory analysis</div>
+              <h3>Exploratory data analysis</h3>
+              <p class="nb-summary">
+                Studies class balance, distributions, categorical composition,
+                missingness and associations among the eight predictors.
+              </p>
+              <div class="nb-outcomes">
+                <div class="nb-outcome">
+                  <strong>54.65%</strong><span>Normal class</span>
+                </div>
+                <div class="nb-outcome">
+                  <strong>0.90</strong
+                  ><span>Spearman correlation: BMI and waist</span>
+                </div>
+              </div>
+              <ul class="nb-topics">
+                <li>
+                  Compare age, income, BMI, waist and blood pressure by class
+                </li>
+                <li>Inspect gender and race/ethnicity distributions</li>
+                <li>Review missingness and correlation structure</li>
+              </ul>
+              <div class="nb-actions">
+                <a
+                  class="btn secondary"
+                  href="notebooks/03_exploratory_data_analysis.html"
+                  target="_blank"
+                  rel="noopener"
+                  >Open original notebook ↗</a
+                >
+              </div>
+              <details class="nb-expand">
+                <summary>
+                  Expand complete notebook: explanations, code, outputs & plots
+                </summary>
+                <iframe
+                  loading="lazy"
+                  title="Notebook 03 complete export"
+                  src="notebooks/03_exploratory_data_analysis.html"
+                ></iframe>
+              </details>
+            </article>
+            <article class="nb-card" id="nb-04">
+              <div class="nb-number">Notebook 04 · Preprocessing</div>
+              <h3>Leakage-safe preprocessing pipeline</h3>
+              <p class="nb-summary">
+                Creates a stratified holdout split and builds separate numerical
+                and categorical transformations fitted on training data only.
+              </p>
+              <div class="nb-outcomes">
+                <div class="nb-outcome">
+                  <strong>4,796</strong><span>Training participants</span>
+                </div>
+                <div class="nb-outcome">
+                  <strong>1,200</strong><span>Test participants</span>
+                </div>
+              </div>
+              <ul class="nb-topics">
+                <li>80/20 stratified train/test split, random_state 42</li>
+                <li>
+                  Median imputation and standard scaling for numerical variables
+                </li>
+                <li>
+                  Most-frequent imputation and one-hot encoding for categorical
+                  variables
+                </li>
+              </ul>
+              <div class="nb-actions">
+                <a
+                  class="btn secondary"
+                  href="notebooks/04_preprocessing.html"
+                  target="_blank"
+                  rel="noopener"
+                  >Open original notebook ↗</a
+                >
+              </div>
+              <details class="nb-expand">
+                <summary>
+                  Expand complete notebook: explanations, code, outputs & plots
+                </summary>
+                <iframe
+                  loading="lazy"
+                  title="Notebook 04 complete export"
+                  src="notebooks/04_preprocessing.html"
+                ></iframe>
+              </details>
+            </article>
+            <article class="nb-card" id="nb-05">
+              <div class="nb-number">Notebook 05 · Unsupervised learning</div>
+              <h3>PCA & K-Means clustering</h3>
+              <p class="nb-summary">
+                Explores dimensionality reduction and whether participants form
+                naturally separated groups in the transformed predictor space.
+              </p>
+              <div class="nb-outcomes">
+                <div class="nb-outcome">
+                  <strong>86.74%</strong
+                  ><span>Variance explained by first five PCs</span>
+                </div>
+                <div class="nb-outcome">
+                  <strong>0.1973</strong
+                  ><span>Best silhouette score, k = 2</span>
+                </div>
+              </div>
+              <ul class="nb-topics">
+                <li>Inspect scree plot and cumulative explained variance</li>
+                <li>Compare K-Means solutions for k = 2 through 8</li>
+                <li>
+                  Interpret cluster composition alongside low silhouette
+                  separation
+                </li>
+              </ul>
+              <div class="nb-actions">
+                <a
+                  class="btn secondary"
+                  href="notebooks/05_unsupervised_analysis.html"
+                  target="_blank"
+                  rel="noopener"
+                  >Open original notebook ↗</a
+                >
+              </div>
+              <details class="nb-expand">
+                <summary>
+                  Expand complete notebook: explanations, code, outputs & plots
+                </summary>
+                <iframe
+                  loading="lazy"
+                  title="Notebook 05 complete export"
+                  src="notebooks/05_unsupervised_analysis.html"
+                ></iframe>
+              </details>
+            </article>
+            <article class="nb-card" id="nb-06">
+              <div class="nb-number">Notebook 06 · Supervised learning</div>
+              <h3>Classification, tuning & interpretation</h3>
+              <p class="nb-summary">
+                Benchmarks a baseline, fits four model families, tunes Logistic
+                Regression and SVM, and interprets classification errors and
+                predictor importance.
+              </p>
+              <div class="nb-outcomes">
+                <div class="nb-outcome">
+                  <strong>59.58%</strong
+                  ><span>Highest accuracy: original Logistic Regression</span>
+                </div>
+                <div class="nb-outcome">
+                  <strong>0.5112</strong
+                  ><span>Highest macro F1: tuned Logistic Regression</span>
+                </div>
+              </div>
+              <ul class="nb-topics">
+                <li>
+                  Compare Dummy, Logistic Regression, Decision Tree, Random
+                  Forest and SVM
+                </li>
+                <li>Use stratified five-fold GridSearchCV for tuning</li>
+                <li>
+                  Review confusion matrices, coefficients and feature importance
+                </li>
+              </ul>
+              <div class="nb-actions">
+                <a
+                  class="btn secondary"
+                  href="notebooks/06_supervised_classification.html"
+                  target="_blank"
+                  rel="noopener"
+                  >Open original notebook ↗</a
+                >
+              </div>
+              <details class="nb-expand">
+                <summary>
+                  Expand complete notebook: explanations, code, outputs & plots
+                </summary>
+                <iframe
+                  loading="lazy"
+                  title="Notebook 06 complete export"
+                  src="notebooks/06_supervised_classification.html"
+                ></iframe>
+              </details>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="limitations">
+        <div class="wrap">
+          <div class="head">
+            <div>
+              <div class="kicker">10 · Limitations & next steps</div>
+              <h2>What the results can—and cannot—say</h2>
+            </div>
+          </div>
+          <div class="grid two">
+            <div class="panel">
+              <h3>Operational outcome</h3>
+              <p>
+                Target combines questionnaire history and current HbA1c; it is
+                not a confirmed clinical diagnosis.
+              </p>
+            </div>
+            <div class="panel">
+              <h3>Survey inference</h3>
+              <p>
+                No survey weights, strata or PSU adjustment in modeling; do not
+                generalize as nationally representative estimates.
+              </p>
+            </div>
+            <div class="panel">
+              <h3>Validation</h3>
+              <p>
+                One stratified holdout split; test results were reviewed during
+                model comparison. Independent validation remains necessary.
+              </p>
+            </div>
+            <div class="panel">
+              <h3>Predictive limitations</h3>
+              <p>
+                Best macro F1 = 0.5112. Class overlap and the intermediate
+                nature of Prediabetes remain challenging.
+              </p>
+            </div>
+          </div>
+          <details>
+            <summary>Future work</summary>
+            <p>
+              Consider additional non-leaking predictors, repeated stratified
+              cross-validation, an untouched external test set, alternative
+              class-imbalance strategies, expanded hyperparameter searches and
+              survey-aware analyses.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section id="about">
+        <div class="wrap">
+          <div class="head">
+            <div>
+              <div class="kicker">11 · Author & resources</div>
+              <h2>About the researcher</h2>
+            </div>
+          </div>
+          <div class="grid two">
+            <div class="panel">
+              <h3>Syed Mohsin Ali Zaidi</h3>
+              <p>
+                Matricola D03000317 · Università degli Studi di Napoli Federico
+                II
+              </p>
+              <p>
+                Software engineer with over six years of experience in backend
+                development, API engineering and financial application
+                optimization. This project applies statistical data analysis and
+                machine-learning methods to a public-health classification
+                problem.
+              </p>
+            </div>
+            <div class="panel">
+              <h3>Data and reference resources</h3>
+              <p>
+                <a
+                  class="code-link"
+                  href="https://wwwn.cdc.gov/nchs/nhanes/"
+                  target="_blank"
+                  >CDC NHANES data portal ↗</a
+                ><br /><a
+                  class="code-link"
+                  href="https://wwwn.cdc.gov/nchs/nhanes/tutorials/default.aspx"
+                  target="_blank"
+                  >NHANES tutorials ↗</a
+                ><br /><a
+                  class="code-link"
+                  href="https://wwwn.cdc.gov/nchs/QualityAnalysesGuidelines.aspx"
+                  target="_blank"
+                  >NHANES statistical guidelines ↗</a
+                ><br /><a
+                  class="code-link"
+                  href="https://diabetesjournals.org/care/article/49/Supplement_1/S27/163926/2-Diagnosis-and-Classification-of-Diabetes"
+                  target="_blank"
+                  >ADA Standards of Care 2026 ↗</a
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap footer">
+        <span>© 2026 · Diabetes & Prediabetes Classification</span
+        ><span>Statistical Learning & Data Analysis · Assignment 4</span
+        ><span>Educational research · Not for clinical use</span>
+      </div>
+    </footer>
+  </body>
+</html>
